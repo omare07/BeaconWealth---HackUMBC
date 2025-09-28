@@ -1,0 +1,70 @@
+{
+  "name": "beaconwealth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "5-in-1 Interactive Financial Platform for Hackathon Demo",
+  "keywords": ["finance", "education", "react", "nodejs", "hackathon"],
+  "author": "BeaconWealth Team",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:backend\" \"pnpm run dev:frontend\" \"pnpm run dev:sandbox\"",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:sandbox": "pnpm --filter sandbox dev",
+    "build": "pnpm run build:packages && pnpm run build:apps",
+    "build:packages": "pnpm --filter './packages/*' build",
+    "build:apps": "pnpm --filter './apps/*' build",
+    "test": "pnpm --recursive test",
+    "test:unit": "pnpm --recursive test:unit",
+    "test:integration": "pnpm --recursive test:integration",
+    "test:e2e": "pnpm --filter frontend test:e2e",
+    "test:coverage": "pnpm --recursive test --coverage",
+    "test:yahoo-finance": "pnpm --filter backend test:yahoo-finance",
+    "lint": "pnpm --recursive lint",
+    "lint:fix": "pnpm --recursive lint:fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml}\"",
+    "type-check": "pnpm --recursive type-check",
+    "migrate": "pnpm --filter backend migrate",
+    "migrate:dev": "pnpm --filter backend migrate:dev",
+    "migrate:reset": "pnpm --filter backend migrate:reset",
+    "seed": "pnpm --filter backend seed",
+    "db:studio": "pnpm --filter backend db:studio",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up",
+    "docker:dev:build": "docker-compose -f docker-compose.dev.yml up --build",
+    "docker:prod": "docker-compose up",
+    "docker:prod:build": "docker-compose up --build",
+    "docker:down": "docker-compose -f docker-compose.dev.yml down -v",
+    "clean": "pnpm --recursive clean && rm -rf node_modules",
+    "clean:cache": "pnpm store prune && pnpm --recursive exec -- rm -rf node_modules/.cache",
+    "setup": "./scripts/setup-dev.sh",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-import": "^2.29.1",
+    "husky": "^9.0.10",
+    "lint-staged": "^15.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.4",
+  "volta": {
+    "node": "18.19.1",
+    "pnpm": "8.15.4"
+  }
+}

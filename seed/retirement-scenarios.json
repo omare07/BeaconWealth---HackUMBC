@@ -1,0 +1,151 @@
+{
+  "scenarios": [
+    {
+      "id": "conservative-30",
+      "name": "Conservative 30-Year-Old",
+      "description": "Conservative investment approach for a 30-year-old professional",
+      "params": {
+        "currentAge": 30,
+        "retirementAge": 65,
+        "currentSavings": 25000,
+        "monthlyContribution": 800,
+        "annualIncome": 60000,
+        "savingsRate": 16,
+        "expectedReturn": 6,
+        "inflationRate": 3,
+        "stockAllocation": 60,
+        "bondAllocation": 40
+      },
+      "expectedResults": {
+        "totalSavings": 1200000,
+        "monthlyIncome": 4000,
+        "successProbability": 85
+      }
+    },
+    {
+      "id": "aggressive-25",
+      "name": "Aggressive 25-Year-Old",
+      "description": "High-growth strategy for a young professional",
+      "params": {
+        "currentAge": 25,
+        "retirementAge": 60,
+        "currentSavings": 15000,
+        "monthlyContribution": 1200,
+        "annualIncome": 80000,
+        "savingsRate": 18,
+        "expectedReturn": 8,
+        "inflationRate": 3,
+        "stockAllocation": 90,
+        "bondAllocation": 10
+      },
+      "expectedResults": {
+        "totalSavings": 2100000,
+        "monthlyIncome": 7000,
+        "successProbability": 78
+      }
+    },
+    {
+      "id": "moderate-40",
+      "name": "Moderate 40-Year-Old",
+      "description": "Balanced approach for mid-career professional",
+      "params": {
+        "currentAge": 40,
+        "retirementAge": 67,
+        "currentSavings": 150000,
+        "monthlyContribution": 1500,
+        "annualIncome": 100000,
+        "savingsRate": 18,
+        "expectedReturn": 7,
+        "inflationRate": 3,
+        "stockAllocation": 70,
+        "bondAllocation": 30
+      },
+      "expectedResults": {
+        "totalSavings": 1800000,
+        "monthlyIncome": 6000,
+        "successProbability": 88
+      }
+    },
+    {
+      "id": "catch-up-50",
+      "name": "Catch-Up 50-Year-Old",
+      "description": "Accelerated savings for late starter",
+      "params": {
+        "currentAge": 50,
+        "retirementAge": 67,
+        "currentSavings": 200000,
+        "monthlyContribution": 2500,
+        "annualIncome": 120000,
+        "savingsRate": 25,
+        "expectedReturn": 6.5,
+        "inflationRate": 3,
+        "stockAllocation": 65,
+        "bondAllocation": 35
+      },
+      "expectedResults": {
+        "totalSavings": 1100000,
+        "monthlyIncome": 3667,
+        "successProbability": 82
+      }
+    },
+    {
+      "id": "high-earner-35",
+      "name": "High Earner 35-Year-Old",
+      "description": "High-income professional with aggressive savings",
+      "params": {
+        "currentAge": 35,
+        "retirementAge": 62,
+        "currentSavings": 300000,
+        "monthlyContribution": 4000,
+        "annualIncome": 200000,
+        "savingsRate": 24,
+        "expectedReturn": 7.5,
+        "inflationRate": 3,
+        "stockAllocation": 80,
+        "bondAllocation": 20
+      },
+      "expectedResults": {
+        "totalSavings": 3500000,
+        "monthlyIncome": 11667,
+        "successProbability": 92
+      }
+    }
+  ],
+  "benchmarks": {
+    "savingsRateByAge": {
+      "20s": { "minimum": 10, "recommended": 15, "aggressive": 20 },
+      "30s": { "minimum": 15, "recommended": 20, "aggressive": 25 },
+      "40s": { "minimum": 20, "recommended": 25, "aggressive": 30 },
+      "50s": { "minimum": 25, "recommended": 30, "aggressive": 35 }
+    },
+    "allocationByAge": {
+      "20s": { "stocks": 90, "bonds": 10 },
+      "30s": { "stocks": 80, "bonds": 20 },
+      "40s": { "stocks": 70, "bonds": 30 },
+      "50s": { "stocks": 60, "bonds": 40 },
+      "60s": { "stocks": 50, "bonds": 50 }
+    },
+    "retirementMultiples": {
+      "age30": 1,
+      "age35": 2,
+      "age40": 3,
+      "age45": 4,
+      "age50": 6,
+      "age55": 7,
+      "age60": 8,
+      "age67": 10
+    }
+  },
+  "assumptions": {
+    "inflationRate": 3.0,
+    "socialSecurityReplacement": 0.4,
+    "healthcareCostIncrease": 5.0,
+    "longevityAssumption": 90,
+    "withdrawalRate": 4.0,
+    "marketVolatility": {
+      "stocks": 0.20,
+      "bonds": 0.05,
+      "cash": 0.01
+    }
+  }
+}

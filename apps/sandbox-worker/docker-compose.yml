@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  sandbox-worker:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: beaconwealth-sandbox-worker
+    restart: unless-stopped
+    networks:
+      - sandbox-network
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - HOST=0.0.0.0
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MAX_EXECUTION_TIME=30000
+      - MAX_MEMORY_USAGE=268435456
+      - MAX_CPU_USAGE=0.5
+      - MAX_CONCURRENT_EXECUTIONS=10
+      - LOG_LEVEL=info
+    volumes:
+      - sandbox-logs:/app/logs
+      - sandbox-temp:/tmp/sandbox
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:unconfined
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+      - /var/tmp:noexec,nosuid,size=50m
+    ulimits:
+      nproc: 64
+      nofile: 1024
+      fsize: 104857600  # 100MB
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: beaconwealth-sandbox-redis
+    restart: unless-stopped
+    networks:
+      - sandbox-network
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  sandbox-network:
+    driver: bridge
+    internal: true  # No external internet access
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
+volumes:
+  sandbox-logs:
+    driver: local
+  sandbox-temp:
+    driver: local
+  redis-data:
+    driver: local

@@ -1,0 +1,261 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What does P/E ratio stand for in stock analysis?",
+      "options": ["Price to Earnings", "Profit to Equity", "Price to Equity", "Profit to Earnings"],
+      "correctAnswer": 0,
+      "explanation": "P/E ratio stands for Price-to-Earnings ratio, which compares a company's stock price to its earnings per share. It's a key valuation metric used by investors.",
+      "difficulty": "easy",
+      "category": "Stock Analysis",
+      "points": 100
+    },
+    {
+      "id": "q2",
+      "question": "What is the recommended emergency fund size?",
+      "options": ["1-2 months expenses", "3-6 months expenses", "6-12 months expenses", "1-2 years expenses"],
+      "correctAnswer": 1,
+      "explanation": "Financial experts typically recommend having 3-6 months of living expenses saved in an emergency fund to cover unexpected costs like job loss or medical emergencies.",
+      "difficulty": "easy",
+      "category": "Personal Finance",
+      "points": 100
+    },
+    {
+      "id": "q3",
+      "question": "What is dollar-cost averaging?",
+      "options": [
+        "Buying stocks at the lowest price",
+        "Investing a fixed amount regularly regardless of price",
+        "Averaging the cost of multiple stocks",
+        "Calculating the average stock price"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dollar-cost averaging is an investment strategy where you invest a fixed amount of money at regular intervals, regardless of market conditions. This helps reduce the impact of volatility.",
+      "difficulty": "medium",
+      "category": "Investment Strategy",
+      "points": 200
+    },
+    {
+      "id": "q4",
+      "question": "What is compound interest?",
+      "options": [
+        "Interest paid only on the principal",
+        "Interest paid on principal and previously earned interest",
+        "Interest that compounds monthly",
+        "Interest that decreases over time"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Compound interest is when you earn interest on both your original investment and previously earned interest. Einstein allegedly called it the 'eighth wonder of the world.'",
+      "difficulty": "easy",
+      "category": "Financial Concepts",
+      "points": 100
+    },
+    {
+      "id": "q5",
+      "question": "What is the maximum annual contribution to a 401(k) in 2024?",
+      "options": ["$22,500", "$23,000", "$24,000", "$25,000"],
+      "correctAnswer": 1,
+      "explanation": "For 2024, the maximum annual contribution to a 401(k) is $23,000 for those under 50, with an additional $7,500 catch-up contribution allowed for those 50 and older.",
+      "difficulty": "medium",
+      "category": "Retirement Planning",
+      "points": 200
+    },
+    {
+      "id": "q6",
+      "question": "What is diversification in investing?",
+      "options": [
+        "Investing in only one stock",
+        "Spreading investments across different assets",
+        "Buying stocks from one sector",
+        "Investing only in bonds"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Diversification is spreading investments across different assets, sectors, and geographic regions to reduce risk. It's based on the principle that different investments will perform differently over time.",
+      "difficulty": "easy",
+      "category": "Investment Strategy",
+      "points": 100
+    },
+    {
+      "id": "q7",
+      "question": "What is the Sharpe ratio used to measure?",
+      "options": [
+        "Stock price volatility",
+        "Risk-adjusted returns",
+        "Market capitalization",
+        "Dividend yield"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Sharpe ratio measures risk-adjusted returns by comparing an investment's excess return to its standard deviation. Higher Sharpe ratios indicate better risk-adjusted performance.",
+      "difficulty": "hard",
+      "category": "Risk Management",
+      "points": 300
+    },
+    {
+      "id": "q8",
+      "question": "What is the 4% rule in retirement planning?",
+      "options": [
+        "Save 4% of income for retirement",
+        "Withdraw 4% of portfolio annually in retirement",
+        "Invest 4% in bonds",
+        "Expect 4% annual returns"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The 4% rule suggests that retirees can safely withdraw 4% of their portfolio value annually, adjusted for inflation, without running out of money over a 30-year retirement.",
+      "difficulty": "medium",
+      "category": "Retirement Planning",
+      "points": 200
+    },
+    {
+      "id": "q9",
+      "question": "What is a bear market?",
+      "options": [
+        "A market decline of 10% or more",
+        "A market decline of 20% or more",
+        "A market decline of 30% or more",
+        "Any market decline"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A bear market is typically defined as a decline of 20% or more in stock prices from recent highs. It represents a period of widespread pessimism and declining investor confidence.",
+      "difficulty": "medium",
+      "category": "Market Concepts",
+      "points": 200
+    },
+    {
+      "id": "q10",
+      "question": "What is Value at Risk (VaR)?",
+      "options": [
+        "The maximum possible loss",
+        "The expected loss over a specific time period",
+        "The worst-case loss at a given confidence level",
+        "The average daily loss"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Value at Risk (VaR) estimates the worst-case loss that could occur over a specific time period at a given confidence level. For example, a 1-day 95% VaR of $1M means there's a 5% chance of losing more than $1M in one day.",
+      "difficulty": "hard",
+      "category": "Risk Management",
+      "points": 300
+    },
+    {
+      "id": "q11",
+      "question": "What is the difference between a Roth IRA and Traditional IRA?",
+      "options": [
+        "Roth has higher contribution limits",
+        "Traditional allows tax-free withdrawals",
+        "Roth contributions are after-tax, Traditional are pre-tax",
+        "There is no difference"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Roth IRA contributions are made with after-tax dollars but withdrawals in retirement are tax-free. Traditional IRA contributions may be tax-deductible but withdrawals are taxed as ordinary income.",
+      "difficulty": "medium",
+      "category": "Retirement Planning",
+      "points": 200
+    },
+    {
+      "id": "q12",
+      "question": "What is beta in finance?",
+      "options": [
+        "A measure of dividend yield",
+        "A measure of stock volatility relative to the market",
+        "A measure of company size",
+        "A measure of profitability"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Beta measures a stock's volatility relative to the overall market. A beta of 1 means the stock moves with the market, above 1 means more volatile, and below 1 means less volatile than the market.",
+      "difficulty": "medium",
+      "category": "Stock Analysis",
+      "points": 200
+    },
+    {
+      "id": "q13",
+      "question": "What is the expense ratio of a mutual fund?",
+      "options": [
+        "The fund's annual return",
+        "The annual fee charged by the fund",
+        "The fund's risk level",
+        "The minimum investment amount"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The expense ratio is the annual fee charged by a mutual fund or ETF, expressed as a percentage of your investment. Lower expense ratios mean more of your money stays invested and compounds over time.",
+      "difficulty": "easy",
+      "category": "Investment Products",
+      "points": 100
+    },
+    {
+      "id": "q14",
+      "question": "What is rebalancing in portfolio management?",
+      "options": [
+        "Selling all investments",
+        "Adjusting portfolio back to target allocation",
+        "Only buying new stocks",
+        "Calculating portfolio returns"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Rebalancing involves adjusting your portfolio back to your target asset allocation by selling overweight positions and buying underweight ones. This maintains your desired risk level and can improve returns.",
+      "difficulty": "medium",
+      "category": "Portfolio Management",
+      "points": 200
+    },
+    {
+      "id": "q15",
+      "question": "What is the difference between growth and value investing?",
+      "options": [
+        "Growth focuses on dividends, value on price appreciation",
+        "Growth seeks fast-growing companies, value seeks undervalued companies",
+        "Growth is riskier, value is safer",
+        "There is no difference"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Growth investing focuses on companies expected to grow faster than average, often trading at higher valuations. Value investing seeks undervalued companies trading below their intrinsic worth.",
+      "difficulty": "medium",
+      "category": "Investment Strategy",
+      "points": 200
+    }
+  ],
+  "categories": [
+    {
+      "name": "Stock Analysis",
+      "description": "Understanding stock metrics and valuation",
+      "questionCount": 3
+    },
+    {
+      "name": "Personal Finance",
+      "description": "Basic financial planning and budgeting",
+      "questionCount": 2
+    },
+    {
+      "name": "Investment Strategy",
+      "description": "Investment approaches and methodologies",
+      "questionCount": 4
+    },
+    {
+      "name": "Retirement Planning",
+      "description": "Planning for retirement and long-term savings",
+      "questionCount": 3
+    },
+    {
+      "name": "Risk Management",
+      "description": "Understanding and managing investment risk",
+      "questionCount": 2
+    },
+    {
+      "name": "Financial Concepts",
+      "description": "Core financial principles and concepts",
+      "questionCount": 1
+    },
+    {
+      "name": "Investment Products",
+      "description": "Understanding different investment vehicles",
+      "questionCount": 1
+    },
+    {
+      "name": "Portfolio Management",
+      "description": "Managing and optimizing investment portfolios",
+      "questionCount": 1
+    },
+    {
+      "name": "Market Concepts",
+      "description": "Understanding market dynamics and cycles",
+      "questionCount": 1
+    }
+  ]
+}

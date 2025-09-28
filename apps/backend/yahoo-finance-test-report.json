@@ -1,0 +1,588 @@
+{
+  "timestamp": "2025-09-28T06:39:06.929Z",
+  "summary": {
+    "total": 75,
+    "passed": 53,
+    "failed": 2,
+    "warnings": 15,
+    "successRate": "71%",
+    "overallStatus": "FAIL",
+    "duration": "2025-09-28T06:39:17.202Z"
+  },
+  "tests": [
+    {
+      "name": "Backend Health Check",
+      "status": "PASS",
+      "details": "Backend is running (106ms)",
+      "duration": "106ms",
+      "timestamp": "2025-09-28T06:39:07.041Z"
+    },
+    {
+      "name": "Direct MarketDataService",
+      "status": "FAIL",
+      "details": "Service error: Unknown file extension \".ts\" for /Users/omarelfernani/Downloads/beaconWealth-HackUMBC 2025/apps/backend/src/shared/services/marketDataService.ts",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.043Z"
+    },
+    {
+      "name": "Stock Quote - AAPL",
+      "status": "PASS",
+      "details": "Price: $255.46, Change: -0.55%",
+      "duration": "112ms",
+      "timestamp": "2025-09-28T06:39:07.156Z"
+    },
+    {
+      "name": "Yahoo Finance Data - AAPL",
+      "status": "PASS",
+      "details": "52-week range: $169.21 - $260.1",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.156Z"
+    },
+    {
+      "name": "Market Cap - AAPL",
+      "status": "WARN",
+      "details": "Missing market cap for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.156Z"
+    },
+    {
+      "name": "EPS Data - AAPL",
+      "status": "WARN",
+      "details": "Missing EPS for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.156Z"
+    },
+    {
+      "name": "Stock Quote - GOOGL",
+      "status": "PASS",
+      "details": "Price: $246.54, Change: 0.32%",
+      "duration": "58ms",
+      "timestamp": "2025-09-28T06:39:07.715Z"
+    },
+    {
+      "name": "Yahoo Finance Data - GOOGL",
+      "status": "PASS",
+      "details": "52-week range: $140.53 - $256",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.715Z"
+    },
+    {
+      "name": "Market Cap - GOOGL",
+      "status": "WARN",
+      "details": "Missing market cap for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.715Z"
+    },
+    {
+      "name": "EPS Data - GOOGL",
+      "status": "WARN",
+      "details": "Missing EPS for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:07.715Z"
+    },
+    {
+      "name": "Stock Quote - MSFT",
+      "status": "PASS",
+      "details": "Price: $511.46, Change: 0.87%",
+      "duration": "61ms",
+      "timestamp": "2025-09-28T06:39:08.277Z"
+    },
+    {
+      "name": "Yahoo Finance Data - MSFT",
+      "status": "PASS",
+      "details": "52-week range: $344.79 - $555.45",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:08.277Z"
+    },
+    {
+      "name": "Market Cap - MSFT",
+      "status": "WARN",
+      "details": "Missing market cap for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:08.277Z"
+    },
+    {
+      "name": "EPS Data - MSFT",
+      "status": "WARN",
+      "details": "Missing EPS for major stock",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:08.277Z"
+    },
+    {
+      "name": "Stock Quote - TSLA",
+      "status": "PASS",
+      "details": "Price: $440.4, Change: 4.02%",
+      "duration": "50ms",
+      "timestamp": "2025-09-28T06:39:08.828Z"
+    },
+    {
+      "name": "Yahoo Finance Data - TSLA",
+      "status": "PASS",
+      "details": "52-week range: $212.11 - $488.54",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:08.828Z"
+    },
+    {
+      "name": "Stock Quote - META",
+      "status": "PASS",
+      "details": "Price: $743.75, Change: -0.69%",
+      "duration": "58ms",
+      "timestamp": "2025-09-28T06:39:09.387Z"
+    },
+    {
+      "name": "Yahoo Finance Data - META",
+      "status": "PASS",
+      "details": "52-week range: $479.8 - $796.25",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.387Z"
+    },
+    {
+      "name": "Company Profile - AAPL",
+      "status": "WARN",
+      "details": "Profile endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.892Z"
+    },
+    {
+      "name": "Company Profile - GOOGL",
+      "status": "WARN",
+      "details": "Profile endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.895Z"
+    },
+    {
+      "name": "Company Profile - MSFT",
+      "status": "WARN",
+      "details": "Profile endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.901Z"
+    },
+    {
+      "name": "Earnings Data - AAPL",
+      "status": "WARN",
+      "details": "Earnings endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.904Z"
+    },
+    {
+      "name": "Earnings Data - GOOGL",
+      "status": "WARN",
+      "details": "Earnings endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.908Z"
+    },
+    {
+      "name": "Earnings Data - MSFT",
+      "status": "WARN",
+      "details": "Earnings endpoint not implemented",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.911Z"
+    },
+    {
+      "name": "Stock Search - \"Apple\"",
+      "status": "PASS",
+      "details": "Found 7 results",
+      "duration": "22ms",
+      "timestamp": "2025-09-28T06:39:09.933Z"
+    },
+    {
+      "name": "Search Result Structure - \"Apple\"",
+      "status": "PASS",
+      "details": "First result: AAPL - Apple Inc.",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.934Z"
+    },
+    {
+      "name": "Search Data Quality - \"Apple\"",
+      "status": "PASS",
+      "details": "Type: EQUITY, Exchange: NASDAQ",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:09.934Z"
+    },
+    {
+      "name": "Stock Search - \"Microsoft\"",
+      "status": "PASS",
+      "details": "Found 7 results",
+      "duration": "13ms",
+      "timestamp": "2025-09-28T06:39:10.447Z"
+    },
+    {
+      "name": "Search Result Structure - \"Microsoft\"",
+      "status": "PASS",
+      "details": "First result: MSFT - Microsoft Corporation",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:10.447Z"
+    },
+    {
+      "name": "Search Data Quality - \"Microsoft\"",
+      "status": "PASS",
+      "details": "Type: EQUITY, Exchange: NASDAQ",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:10.447Z"
+    },
+    {
+      "name": "Stock Search - \"Tesla\"",
+      "status": "PASS",
+      "details": "Found 7 results",
+      "duration": "14ms",
+      "timestamp": "2025-09-28T06:39:10.962Z"
+    },
+    {
+      "name": "Search Result Structure - \"Tesla\"",
+      "status": "PASS",
+      "details": "First result: TSLA - Tesla, Inc.",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:10.962Z"
+    },
+    {
+      "name": "Search Data Quality - \"Tesla\"",
+      "status": "PASS",
+      "details": "Type: EQUITY, Exchange: NASDAQ",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:10.962Z"
+    },
+    {
+      "name": "Stock Search - \"AAPL\"",
+      "status": "PASS",
+      "details": "Found 7 results",
+      "duration": "31ms",
+      "timestamp": "2025-09-28T06:39:11.494Z"
+    },
+    {
+      "name": "Search Result Structure - \"AAPL\"",
+      "status": "PASS",
+      "details": "First result: AAPL - Apple Inc.",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:11.494Z"
+    },
+    {
+      "name": "Search Data Quality - \"AAPL\"",
+      "status": "PASS",
+      "details": "Type: EQUITY, Exchange: NASDAQ",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:11.494Z"
+    },
+    {
+      "name": "Stock Search - \"tech\"",
+      "status": "PASS",
+      "details": "Found 7 results",
+      "duration": "21ms",
+      "timestamp": "2025-09-28T06:39:12.017Z"
+    },
+    {
+      "name": "Search Result Structure - \"tech\"",
+      "status": "PASS",
+      "details": "First result: TECH - Bio-Techne Corporation",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:12.017Z"
+    },
+    {
+      "name": "Search Data Quality - \"tech\"",
+      "status": "PASS",
+      "details": "Type: EQUITY, Exchange: NASDAQ",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:12.017Z"
+    },
+    {
+      "name": "Chart Data - AAPL 1D",
+      "status": "PASS",
+      "details": "Retrieved 79 data points",
+      "duration": "61ms",
+      "timestamp": "2025-09-28T06:39:12.579Z"
+    },
+    {
+      "name": "Chart Data Structure - 1D",
+      "status": "PASS",
+      "details": "OHLCV data complete for 1D",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:12.579Z"
+    },
+    {
+      "name": "Chart Data Logic - 1D",
+      "status": "PASS",
+      "details": "OHLC values are logically consistent",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:12.580Z"
+    },
+    {
+      "name": "Chart Timestamp - 1D",
+      "status": "PASS",
+      "details": "Timestamp format is valid",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:12.580Z"
+    },
+    {
+      "name": "Chart Data - AAPL 1W",
+      "status": "PASS",
+      "details": "Retrieved 66 data points",
+      "duration": "58ms",
+      "timestamp": "2025-09-28T06:39:13.639Z"
+    },
+    {
+      "name": "Chart Data Structure - 1W",
+      "status": "PASS",
+      "details": "OHLCV data complete for 1W",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:13.639Z"
+    },
+    {
+      "name": "Chart Data Logic - 1W",
+      "status": "PASS",
+      "details": "OHLC values are logically consistent",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:13.639Z"
+    },
+    {
+      "name": "Chart Timestamp - 1W",
+      "status": "PASS",
+      "details": "Timestamp format is valid",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:13.639Z"
+    },
+    {
+      "name": "Chart Data - AAPL 1M",
+      "status": "PASS",
+      "details": "Retrieved 22 data points",
+      "duration": "98ms",
+      "timestamp": "2025-09-28T06:39:14.736Z"
+    },
+    {
+      "name": "Chart Data Structure - 1M",
+      "status": "PASS",
+      "details": "OHLCV data complete for 1M",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:14.737Z"
+    },
+    {
+      "name": "Chart Data Logic - 1M",
+      "status": "PASS",
+      "details": "OHLC values are logically consistent",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:14.737Z"
+    },
+    {
+      "name": "Chart Timestamp - 1M",
+      "status": "PASS",
+      "details": "Timestamp format is valid",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:14.737Z"
+    },
+    {
+      "name": "Chart Data - AAPL 1Y",
+      "status": "PASS",
+      "details": "Retrieved 54 data points",
+      "duration": "98ms",
+      "timestamp": "2025-09-28T06:39:15.835Z"
+    },
+    {
+      "name": "Chart Data Structure - 1Y",
+      "status": "PASS",
+      "details": "OHLCV data complete for 1Y",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:15.835Z"
+    },
+    {
+      "name": "Chart Data Logic - 1Y",
+      "status": "PASS",
+      "details": "OHLC values are logically consistent",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:15.835Z"
+    },
+    {
+      "name": "Chart Timestamp - 1Y",
+      "status": "PASS",
+      "details": "Timestamp format is valid",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:15.835Z"
+    },
+    {
+      "name": "Market Overview",
+      "status": "PASS",
+      "details": "All sections present (3 gainers, 3 losers)",
+      "duration": "204ms",
+      "timestamp": "2025-09-28T06:39:17.040Z"
+    },
+    {
+      "name": "Market Overview - Real Data",
+      "status": "PASS",
+      "details": "S&P 500: 6643.7 (0.59%)",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.040Z"
+    },
+    {
+      "name": "Market Overview - Sector Data",
+      "status": "PASS",
+      "details": "Using real sector performance data",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.040Z"
+    },
+    {
+      "name": "Market Overview - Top Gainers",
+      "status": "PASS",
+      "details": "Valid gainers data: TSLA, JNJ, MSFT",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.040Z"
+    },
+    {
+      "name": "Invalid Symbol - INVALID123",
+      "status": "PASS",
+      "details": "Correctly returned 404",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.080Z"
+    },
+    {
+      "name": "Invalid Symbol - NOTREAL",
+      "status": "PASS",
+      "details": "Correctly returned 404",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.120Z"
+    },
+    {
+      "name": "Invalid Symbol - BADSTOCK",
+      "status": "PASS",
+      "details": "Correctly returned 404",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.162Z"
+    },
+    {
+      "name": "Cache Clear",
+      "status": "WARN",
+      "details": "Could not clear cache - endpoint may not exist",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.167Z"
+    },
+    {
+      "name": "Caching Behavior",
+      "status": "WARN",
+      "details": "Cache may not be working: 3ms -> 5ms",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.175Z"
+    },
+    {
+      "name": "Cache Data Consistency",
+      "status": "PASS",
+      "details": "Cached data matches original",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.176Z"
+    },
+    {
+      "name": "Cache TTL Configuration",
+      "status": "INFO",
+      "details": "Yahoo Finance cache TTL: 5 minutes",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.176Z"
+    },
+    {
+      "name": "Hybrid Approach",
+      "status": "FAIL",
+      "details": "Test failed: Unknown file extension \".ts\" for /Users/omarelfernani/Downloads/beaconWealth-HackUMBC 2025/apps/backend/src/shared/services/marketDataService.ts",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.178Z"
+    },
+    {
+      "name": "Performance Test",
+      "status": "INFO",
+      "details": "5/5 requests successful in 18ms",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.197Z"
+    },
+    {
+      "name": "Rate Limit Handling",
+      "status": "PASS",
+      "details": "All concurrent requests successful",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.197Z"
+    },
+    {
+      "name": "Average Response Time",
+      "status": "INFO",
+      "details": "3.60ms per request",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.197Z"
+    },
+    {
+      "name": "Performance Benchmark",
+      "status": "PASS",
+      "details": "Response times are excellent",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.197Z"
+    },
+    {
+      "name": "Backward Compatibility",
+      "status": "WARN",
+      "details": "72.7% field compatibility - some fields missing",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.201Z"
+    },
+    {
+      "name": "Missing Alpha Vantage Fields",
+      "status": "INFO",
+      "details": "Missing: marketCap, peRatio, eps",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.201Z"
+    },
+    {
+      "name": "Data Format Compatibility",
+      "status": "PASS",
+      "details": "Data types match Alpha Vantage format",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.201Z"
+    },
+    {
+      "name": "Performance Summary",
+      "status": "INFO",
+      "details": "Avg: 67ms, Min: 13ms, Max: 204ms",
+      "duration": "0ms",
+      "timestamp": "2025-09-28T06:39:17.201Z"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "HIGH",
+      "description": "MarketDataService direct access failed",
+      "recommendation": "Check service initialization and Yahoo Finance connectivity",
+      "timestamp": "2025-09-28T06:39:07.044Z"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "Caching may not be functioning properly",
+      "recommendation": "Check cache implementation and TTL settings",
+      "timestamp": "2025-09-28T06:39:17.176Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "description": "Address all identified issues before production deployment",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Review warnings and consider implementing suggested improvements",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Yahoo Finance provides excellent data quality and performance",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Consider implementing request queuing for high-volume applications",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Monitor cache hit rates to optimize performance",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Yahoo Finance has generous rate limits compared to Alpha Vantage",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    },
+    {
+      "description": "Yahoo Finance shows significant performance improvement over Alpha Vantage",
+      "timestamp": "2025-09-28T06:39:17.202Z"
+    }
+  ],
+  "performance": {
+    "averageResponseTime": 67,
+    "cacheHitRate": 0,
+    "totalRequests": 16
+  }
+}

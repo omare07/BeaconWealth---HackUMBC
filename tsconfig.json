@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["packages/shared/src/*"],
+      "@ui/*": ["packages/ui-components/src/*"],
+      "@financial/*": ["packages/financial-utils/src/*"]
+    },
+    "types": ["node", "jest"]
+  },
+  "include": ["apps/*/src", "packages/*/src", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist", "build"],
+  "references": [
+    { "path": "./apps/frontend" },
+    { "path": "./apps/backend" },
+    { "path": "./apps/sandbox" },
+    { "path": "./packages/shared" },
+    { "path": "./packages/ui-components" },
+    { "path": "./packages/financial-utils" }
+  ]
+}

@@ -1,0 +1,527 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                      String   @id @default(cuid())
+  email                   String   @unique
+  passwordHash            String   @map("password_hash")
+  firstName               String   @map("first_name")
+  lastName                String   @map("last_name")
+  avatarUrl               String?  @map("avatar_url")
+  emailVerified           Boolean  @default(false) @map("email_verified")
+  emailVerificationToken  String?  @map("email_verification_token")
+  passwordResetToken      String?  @map("password_reset_token")
+  passwordResetExpires    DateTime? @map("password_reset_expires")
+  lastLogin               DateTime? @map("last_login")
+  loginCount              Int      @default(0) @map("login_count")
+  status                  UserStatus @default(ACTIVE)
+  subscriptionTier        SubscriptionTier @default(FREE) @map("subscription_tier")
+  preferences             Json     @default("{}")
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  sessions                UserSession[]
+  conversations           TutorConversation[]
+  watchlists              Watchlist[]
+  scenarios               RetirementScenario[]
+  projects                PortfolioProject[]
+  projectExecutions       ProjectExecution[]
+  createdRooms            QuizRoom[] @relation("RoomCreator")
+  roomParticipations      RoomParticipant[]
+  gameAnswers             PlayerAnswer[]
+  wonGames                GameSession[] @relation("GameWinner")
+  quizStats               UserQuizStats?
+  achievements            UserAchievement[]
+
+  @@map("users")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum SubscriptionTier {
+  FREE
+  PREMIUM
+  ENTERPRISE
+}
+
+model UserSession {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  refreshToken String   @map("refresh_token")
+  deviceInfo   Json?    @map("device_info")
+  ipAddress    String?  @map("ip_address")
+  userAgent    String?  @map("user_agent")
+  expiresAt    DateTime @map("expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+// AI Tutor Module
+model TutorConversation {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  title           String?
+  topic           String?
+  status          ConversationStatus @default(ACTIVE)
+  messageCount    Int      @default(0) @map("message_count")
+  totalTokens     Int      @default(0) @map("total_tokens")
+  lastMessageAt   DateTime? @map("last_message_at")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user     User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages TutorMessage[]
+
+  @@map("tutor_conversations")
+}
+
+enum ConversationStatus {
+  ACTIVE
+  ARCHIVED
+  DELETED
+}
+
+model TutorMessage {
+  id               String   @id @default(cuid())
+  conversationId   String   @map("conversation_id")
+  role             MessageRole
+  content          String
+  tokens           Int?
+  metadata         Json     @default("{}")
+  feedbackRating   Int?     @map("feedback_rating")
+  feedbackComment  String?  @map("feedback_comment")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  conversation TutorConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("tutor_messages")
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+// Stock Explorer Module
+model Watchlist {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  name        String
+  description String?
+  isDefault   Boolean  @default(false) @map("is_default")
+  isPublic    Boolean  @default(false) @map("is_public")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user  User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items WatchlistItem[]
+
+  @@map("watchlists")
+}
+
+model WatchlistItem {
+  id          String   @id @default(cuid())
+  watchlistId String   @map("watchlist_id")
+  symbol      String
+  addedPrice  Decimal? @map("added_price") @db.Decimal(10, 2)
+  notes       String?
+  alerts      Json     @default("{}")
+  position    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  watchlist Watchlist @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+
+  @@unique([watchlistId, symbol])
+  @@map("watchlist_items")
+}
+
+// Retirement Simulator Module
+model RetirementScenario {
+  id                    String   @id @default(cuid())
+  userId                String   @map("user_id")
+  name                  String
+  description           String?
+  isDefault             Boolean  @default(false) @map("is_default")
+  
+  // Personal Information
+  currentAge            Int      @map("current_age")
+  retirementAge         Int      @map("retirement_age")
+  lifeExpectancy        Int      @map("life_expectancy")
+  currentSalary         Decimal? @map("current_salary") @db.Decimal(12, 2)
+  
+  // Financial Inputs
+  currentSavings        Decimal  @map("current_savings") @db.Decimal(12, 2)
+  monthlyContribution   Decimal  @map("monthly_contribution") @db.Decimal(10, 2)
+  employerMatchPercent  Decimal  @default(0) @map("employer_match_percent") @db.Decimal(5, 2)
+  employerMatchLimit    Decimal  @default(0) @map("employer_match_limit") @db.Decimal(10, 2)
+  
+  // Assumptions
+  annualReturnRate      Decimal  @map("annual_return_rate") @db.Decimal(5, 2)
+  inflationRate         Decimal  @map("inflation_rate") @db.Decimal(5, 2)
+  salaryGrowthRate      Decimal  @default(0) @map("salary_growth_rate") @db.Decimal(5, 2)
+  
+  // Additional Parameters
+  socialSecurityBenefit Decimal  @default(0) @map("social_security_benefit") @db.Decimal(10, 2)
+  otherIncome           Decimal  @default(0) @map("other_income") @db.Decimal(10, 2)
+  healthcareCosts       Decimal  @default(0) @map("healthcare_costs") @db.Decimal(10, 2)
+  
+  // Metadata
+  calculationResults    Json?    @map("calculation_results")
+  lastCalculated        DateTime? @map("last_calculated")
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("retirement_scenarios")
+}
+
+// Portfolio Lab Module
+model PortfolioProject {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  name            String
+  description     String?
+  language        String   @default("javascript")
+  templateId      String?  @map("template_id")
+  isPublic        Boolean  @default(false) @map("is_public")
+  isTemplate      Boolean  @default(false) @map("is_template")
+  
+  // Code and Files
+  mainFileName    String   @default("main.js") @map("main_file_name")
+  files           Json     @default("{}")
+  
+  // Execution History
+  lastExecuted    DateTime? @map("last_executed")
+  executionCount  Int      @default(0) @map("execution_count")
+  
+  // Metadata
+  tags            String[]
+  category        String?
+  difficultyLevel DifficultyLevel? @map("difficulty_level")
+  
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  executions ProjectExecution[]
+
+  @@map("portfolio_projects")
+}
+
+enum DifficultyLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+model ProjectExecution {
+  id              String   @id @default(cuid())
+  projectId       String   @map("project_id")
+  userId          String   @map("user_id")
+  
+  // Execution Details
+  codeSnapshot    Json     @map("code_snapshot")
+  executionTimeMs Int?     @map("execution_time_ms")
+  memoryUsageMb   Int?     @map("memory_usage_mb")
+  
+  // Results
+  output          String?
+  errorMessage    String?  @map("error_message")
+  status          ExecutionStatus
+  
+  // Security and Limits
+  sandboxId       String?  @map("sandbox_id")
+  resourceLimits  Json?    @map("resource_limits")
+  
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  project PortfolioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("project_executions")
+}
+
+enum ExecutionStatus {
+  SUCCESS
+  ERROR
+  TIMEOUT
+  MEMORY_LIMIT
+}
+
+// Quiz Arena Module
+model QuizRoom {
+  id                 String   @id @default(cuid())
+  createdBy          String   @map("created_by")
+  name               String
+  description        String?
+  
+  // Room Configuration
+  maxPlayers         Int      @default(8) @map("max_players")
+  questionsPerGame   Int      @default(10) @map("questions_per_game")
+  timePerQuestion    Int      @default(30) @map("time_per_question")
+  difficultyLevel    QuizDifficulty? @map("difficulty_level")
+  categories         String[] @default([])
+  
+  // Room State
+  status             RoomStatus @default(WAITING)
+  currentPlayers     Int      @default(0) @map("current_players")
+  gameStartedAt      DateTime? @map("game_started_at")
+  gameEndedAt        DateTime? @map("game_ended_at")
+  
+  // Settings
+  isPrivate          Boolean  @default(false) @map("is_private")
+  passwordHash       String?  @map("password_hash")
+  allowSpectators    Boolean  @default(true) @map("allow_spectators")
+  
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  creator      User @relation("RoomCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  participants RoomParticipant[]
+  gameSessions GameSession[]
+
+  @@map("quiz_rooms")
+}
+
+enum QuizDifficulty {
+  EASY
+  MEDIUM
+  HARD
+  MIXED
+}
+
+enum RoomStatus {
+  WAITING
+  IN_PROGRESS
+  FINISHED
+  CANCELLED
+}
+
+model RoomParticipant {
+  id                   String   @id @default(cuid())
+  roomId               String   @map("room_id")
+  userId               String   @map("user_id")
+  role                 ParticipantRole @default(PLAYER)
+  
+  // Game State
+  currentScore         Int      @default(0) @map("current_score")
+  questionsAnswered    Int      @default(0) @map("questions_answered")
+  correctAnswers       Int      @default(0) @map("correct_answers")
+  averageResponseTime  Int      @default(0) @map("average_response_time")
+  
+  // Participation
+  joinedAt             DateTime @default(now()) @map("joined_at")
+  leftAt               DateTime? @map("left_at")
+  isActive             Boolean  @default(true) @map("is_active")
+
+  room QuizRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@map("room_participants")
+}
+
+enum ParticipantRole {
+  PLAYER
+  SPECTATOR
+  MODERATOR
+}
+
+model QuizQuestion {
+  id                  String   @id @default(cuid())
+  createdBy           String?  @map("created_by")
+  
+  // Question Content
+  questionText        String   @map("question_text")
+  questionType        QuestionType @default(MULTIPLE_CHOICE) @map("question_type")
+  options             Json     @default("[]")
+  correctAnswer       String   @map("correct_answer")
+  explanation         String?
+  
+  // Categorization
+  category            String
+  subcategory         String?
+  difficultyLevel     QuizDifficulty @map("difficulty_level")
+  tags                String[] @default([])
+  
+  // Usage Statistics
+  timesUsed           Int      @default(0) @map("times_used")
+  timesCorrect        Int      @default(0) @map("times_correct")
+  averageResponseTime Int      @default(0) @map("average_response_time")
+  
+  // Metadata
+  source              String?
+  isVerified          Boolean  @default(false) @map("is_verified")
+  isActive            Boolean  @default(true) @map("is_active")
+  
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  answers PlayerAnswer[]
+
+  @@map("quiz_questions")
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  FILL_BLANK
+}
+
+model GameSession {
+  id                    String   @id @default(cuid())
+  roomId                String   @map("room_id")
+  
+  // Game Configuration
+  questions             Json
+  questionOrder         String[] @map("question_order")
+  currentQuestionIndex  Int      @default(0) @map("current_question_index")
+  
+  // Game State
+  status                GameStatus @default(STARTING)
+  startedAt             DateTime @default(now()) @map("started_at")
+  endedAt               DateTime? @map("ended_at")
+  
+  // Results
+  finalScores           Json?    @map("final_scores")
+  winnerId              String?  @map("winner_id")
+  
+  createdAt             DateTime @default(now()) @map("created_at")
+
+  room    QuizRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  winner  User? @relation("GameWinner", fields: [winnerId], references: [id])
+  answers PlayerAnswer[]
+
+  @@map("game_sessions")
+}
+
+enum GameStatus {
+  STARTING
+  IN_PROGRESS
+  FINISHED
+  CANCELLED
+}
+
+model PlayerAnswer {
+  id                  String   @id @default(cuid())
+  gameSessionId       String   @map("game_session_id")
+  userId              String   @map("user_id")
+  questionId          String   @map("question_id")
+  
+  // Answer Details
+  answerGiven         String?  @map("answer_given")
+  isCorrect           Boolean  @map("is_correct")
+  responseTimeMs      Int      @map("response_time_ms")
+  pointsEarned        Int      @default(0) @map("points_earned")
+  
+  // Timing
+  questionStartedAt   DateTime @map("question_started_at")
+  answeredAt          DateTime @default(now()) @map("answered_at")
+
+  gameSession GameSession @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question    QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([gameSessionId, userId, questionId])
+  @@map("player_answers")
+}
+
+model UserQuizStats {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique @map("user_id")
+  
+  // Overall Statistics
+  gamesPlayed             Int      @default(0) @map("games_played")
+  gamesWon                Int      @default(0) @map("games_won")
+  totalQuestionsAnswered  Int      @default(0) @map("total_questions_answered")
+  totalCorrectAnswers     Int      @default(0) @map("total_correct_answers")
+  totalPointsEarned       Int      @default(0) @map("total_points_earned")
+  
+  // Performance Metrics
+  averageAccuracy         Decimal  @default(0) @map("average_accuracy") @db.Decimal(5, 2)
+  averageResponseTime     Int      @default(0) @map("average_response_time")
+  bestStreak              Int      @default(0) @map("best_streak")
+  currentStreak           Int      @default(0) @map("current_streak")
+  
+  // Category Performance
+  categoryStats           Json     @default("{}") @map("category_stats")
+  
+  // Rankings
+  globalRank              Int?     @map("global_rank")
+  weeklyRank              Int?     @map("weekly_rank")
+  monthlyRank             Int?     @map("monthly_rank")
+  
+  // Timestamps
+  lastGamePlayed          DateTime? @map("last_game_played")
+  statsUpdatedAt          DateTime @default(now()) @map("stats_updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_quiz_stats")
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  category    String
+  
+  // Achievement Criteria
+  criteria    Json
+  pointsReward Int     @default(0) @map("points_reward")
+  badgeIcon   String?  @map("badge_icon")
+  
+  // Metadata
+  isActive    Boolean  @default(true) @map("is_active")
+  rarity      AchievementRarity @default(COMMON)
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  userAchievements UserAchievement[]
+
+  @@map("achievements")
+}
+
+enum AchievementRarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  achievementId String   @map("achievement_id")
+  
+  // Achievement Details
+  progress      Json     @default("{}")
+  completedAt   DateTime? @map("completed_at")
+  isCompleted   Boolean  @default(false) @map("is_completed")
+  
+  // Metadata
+  earnedInGameId String? @map("earned_in_game_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
